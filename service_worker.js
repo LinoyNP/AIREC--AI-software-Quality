@@ -11,12 +11,6 @@ const ASSETS = [
   '/static/icons/Airec-192x192.png'
 
 ];
-// self.addEventListener('install', event => {
-//     console.log('Service Worker installed');
-//     event.waitUntil(
-//     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)) //open caching and store
-//     );
-// });
 self.addEventListener('install', event => {
   console.log('Service Worker installed');
   event.waitUntil(
@@ -58,18 +52,6 @@ self.addEventListener('activate', event => {
   // immediately take control of all active clients (pages/tabs)
   self.clients.claim();
 });
-
-
-// //Fetch events - any network request that comes from the page.
-// //When receive the request (event.request), if the response exists in the cache it will be returned from there, otherwise a response from the fetch will be returned to the network.
-// self.addEventListener('fetch', event => {
-//     console.log(event);
-//     event.respondWith(
-//     caches.match(event.request).then((cached) => {
-//         return cached || fetch(event.request);
-//     })
-//   );
-// });
 
 self.addEventListener('fetch', event => {
   event.respondWith(

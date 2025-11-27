@@ -54,15 +54,9 @@ function initializeSocket() {
 }
 
 function setupSocketEvents() {
-    socket.on('connect', handleSocketConnect);
     socket.on('disconnect', handleSocketDisconnect);
     socket.on('connect_error', handleSocketError);
     socket.on('code_result', handleServerResult);
-}
-
-function handleSocketConnect() {
-    console.log("Connection to server successful");
-    socket.emit('my event', { data: "I'm connected!" });//עדיין לא הבנתי למי ההודעה מיועדת
 }
 
 function handleSocketDisconnect() {

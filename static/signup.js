@@ -7,5 +7,4 @@ const repeatPassword_input = document.getElementById("repeat-password-input");
 form.addEventListener('submit', (event) => {
     event.preventDefault();
 }
-
 )
